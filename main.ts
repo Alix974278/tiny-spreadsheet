@@ -28,7 +28,7 @@ function H(n){let l=T2(Ev(n[2])),r=T2(Ev(n[3])),o=n[1];if(o=='&')return X(l)+X(r
 function Lk(v,cs,t){let d=null;for(let i=0;i<cs.length;i++){let c=cs[i];if(c===undefined||c?.e)continue;if(Rk(c)!=Rk(v))continue;let m=Cp(c,v);if(t==0){if(m==0)return i}else{if(t==1?m>0:m<0)break;d=i}}return d}
 function It(a,f){for(let x of a){let c=Rc(x);if(c){for(let v of c)f(v,1)}else f(Ev(x),0)}}
 function Cc(n){let a=n[2],w=n[1],Ck=(l,h)=>a.length<l||a.length>h;switch(w){
-case 'SUM':case 'AVERAGE':case 'MIN':case 'MAX':{if(!a.length)return E(e2);let s=[],t=0;It(a,(v,g)=>{T2(v);let x=g?v:T2(N(v));if(x===+x)s.push(x)});for(let v of s)t+=v;return w=='SUM'?Fn(t):w=='AVERAGE'?(!s.length?E(e1):Fn(t/s.length)):!s.length?0:w=='MIN'?Math.min(...s):Math.max(...s)}
+case 'SUM':case 'AVERAGE':case 'MIN':case 'MAX':{if(!a.length)return E(e2);let s=[],t=0;It(a,(v,g)=>{T2(v);let x=g?v:T2(N(v));if(x===+x){s.push(x);t+=x}});return w=='SUM'?Fn(t):w=='AVERAGE'?(!s.length?E(e1):Fn(t/s.length)):!s.length?0:w=='MIN'?Math.min(...s):Math.max(...s)}
 case 'COUNT':{if(!a.length)return E(e2);let c=0;It(a,(v,g)=>{if(g){if(v===+v)c++}else if(v===+v||v===!!v)c++;else if(v===v+''){let z=N(v);if(!z?.e)c++}});return c}
 case 'IF':{if(Ck(2,3))return E(e2);let b=T2(B(Av(a[0])));if(b)return Ev(a[1]);return a.length==3?Ev(a[2]):false}
 case 'VLOOKUP':{if(Ck(3,4))return E(e2);let v=Av(a[0]);if(v===undefined)return E(e5);let t=a[1];if(t[0]!=4&&t[0]!=5)return E(e2);let cn=Ai(a[2]),ap=true;if(a.length==4)ap=T2(B(Av(a[3])));if(cn<1)return E(e2);let d=Rd(t);if(cn>d[2])return E(e3);let pos=Lk(v,Rc([5,d[0],d[1],d[0],d[1]+d[3]-1]),ap?1:0);if(pos==null)return E(e5);return V(d[0]+cn-1,d[1]+pos)}
